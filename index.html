@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRIKE FORCE | High-Octane FPS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+
+        :root {
+            --primary-red: #ff003c;
+            --dark-bg: #0a0a0a;
+            --metal: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+        .overlay-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .glow-red {
+            text-shadow: 0 0 10px rgba(255, 0, 60, 0.7), 0 0 20px rgba(255, 0, 60, 0.5);
+        }
+
+        .btn-strike {
+            background: linear-gradient(45deg, #8b0000, #ff003c);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-strike:hover {
+            transform: scale(1.05) skewX(-5deg);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.6);
+        }
+
+        .card-futuristic {
+            background: rgba(26, 26, 26, 0.8);
+            border-left: 4px solid var(--primary-red);
+            clip-path: polygon(0 0, 95% 0, 100% 15%, 100% 100%, 5% 100%, 0 85%);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.2) 0%, rgba(10,10,10,1) 100%);
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.2s infinite;
+        }
+
+        .float {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .scanner-line {
+            width: 100%;
+            height: 2px;
+            background: var(--primary-red);
+            position: absolute;
+            top: 0;
+            box-shadow: 0 0 15px var(--primary-red);
+            animation: scan 3s linear infinite;
+            z-index: 20;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #ff003c; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="overlay-texture"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent">
+        <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-[#ff003c] flex items-center justify-center rotate-45 border-2 border-white/20">
+                <i class="fas fa-crosshairs -rotate-45 text-white"></i>
+            </div>
+            <span class="font-orbitron text-2xl font-black tracking-tighter italic uppercase">STRIKE<span class="text-[#ff003c]">FORCE</span></span>
+        </div>
+        
+        <div class="hidden md:flex space-x-8 font-bold uppercase tracking-widest text-sm">
+            <a href="#" class="hover:text-[#ff003c] transition-colors">Home</a>
+            <a href="#agents" class="hover:text-[#ff003c] transition-colors">Agents</a>
+            <a href="#arsenal" class="hover:text-[#ff003c] transition-colors">Arsenal</a>
+        </div>
+
+        <button class="bg-white/10 hover:bg-white/20 px-6 py-2 text-xs font-bold uppercase tracking-tighter border border-white/20 backdrop-blur-sm transition-all">
+            Login
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center z-0" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop'); filter: grayscale(100%) brightness(30%);"></div>
+        <div class="absolute inset-0 hero-gradient z-10"></div>
+
+        <div class="relative z-20 text-center px-4">
+            <h2 class="font-orbitron text-red-600 font-bold tracking-[0.3em] mb-2 uppercase text-sm animate-pulse">Evolution of Mobile Combat</h2>
+            <h1 class="font-orbitron text-6xl md:text-9xl font-black italic uppercase leading-none tracking-tighter mb-6">
+                SPEED <span class="text-white glow-red">KILLS</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-gray-400 text-lg md:text-xl mb-10 font-light tracking-wide uppercase italic">
+                Cepat. Presisi. Tak Terkalahkan.
+            </p>
+            
+            <button class="btn-strike px-12 py-5 text-xl font-black uppercase italic tracking-widest group">
+                Main Gratis
+                <i class="fas fa-play ml-2 text-sm"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Agent Spotlight Section -->
+    <section id="agents" class="py-24 px-6 bg-[#0a0a0a] border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center">
+                <h3 class="text-[#ff003c] font-bold tracking-[0.5em] uppercase mb-4 italic">// Operator Highlight</h3>
+                <h2 class="font-orbitron text-4xl md:text-6xl font-black italic uppercase">The Vanguard</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Character Image -->
+                <div class="lg:col-span-5 relative group">
+                    <div class="absolute -inset-4 border border-red-600/20 z-0"></div>
+                    <div class="relative z-10 bg-zinc-900 aspect-[3/4] overflow-hidden border-2 border-white/10 shadow-2xl">
+                        <div class="scanner-line"></div>
+                        <img src="https://images.unsplash.com/photo-1614728263952-84ea206f9c45?q=80&w=1900&auto=format&fit=crop" alt="Vanguard Agent" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        
+                        <!-- Overlay Stats -->
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black to-transparent">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-[#ff003c] font-orbitron text-xs font-bold uppercase tracking-widest">Callsign</p>
+                                    <h4 class="text-3xl font-black italic uppercase font-orbitron">VANGUARD</h4>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400 uppercase">Class</p>
+                                    <p class="font-bold italic uppercase">Scout / Attacker</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Character Details -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div>
+                        <h4 class="font-orbitron text-2xl font-bold text-red-600 mb-2 uppercase italic">Profil Operator</h4>
+                        <p class="text-gray-400 text-lg leading-relaxed">
+                            Vanguard adalah ujung tombak Strike Force. Menggunakan armor exoskeleton ringan dari serat karbon, ia mampu bergerak dengan kecepatan yang melampaui batas manusia normal. Dilengkapi dengan helm sensoris MK-IV untuk mendeteksi pergerakan musuh di balik tembok.
+                        </p>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="card-futuristic p-6">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <i class="fas fa-wind text-red-600 text-2xl"></i>
+                                <h5 class="font-orbitron font-bold uppercase italic">Sonic Dash</h5>
+                            </div>
+                            <p class="text-sm text-gray-500">Meluncur ke depan dengan kecepatan tinggi, menciptakan bayangan visual yang mengecoh musuh selama 1.5 detik.</p>
+                        </div>
+
+                        <div class="card-futuristic p-6">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <i class="fas fa-eye text-red-600 text-2xl"></i>
+                                <h5 class="font-orbitron font-bold uppercase italic">Pulse Scan</h5>
+                            </div>
+                            <p class="text-sm text-gray-500">Mengirimkan gelombang sonar yang memperlihatkan posisi musuh dalam radius 20 meter selama 3 detik.</p>
+                        </div>
+                    </div>
+
+                    <!-- Signature Weapon -->
+                    <div class="bg-zinc-900/50 p-6 border-l-4 border-red-600 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 opacity-10">
+                            <i class="fas fa-shield-alt text-6xl"></i>
+                        </div>
+                        <h5 class="text-xs text-[#ff003c] font-bold uppercase tracking-[0.3em] mb-2 font-orbitron">Signature Equipment</h5>
+                        <p class="text-xl font-black uppercase italic tracking-widest">"THE RED REAPER" - Plasma SMG</p>
+                        <p class="text-sm text-gray-500 mt-1 italic">Senjata khusus dengan recoil rendah dan rate of fire ekstrem.</p>
+                    </div>
+
+                    <div class="pt-6">
+                        <button class="w-full md:w-auto px-10 py-4 border-2 border-white/20 hover:border-red-600 hover:text-red-600 transition-all font-orbitron font-bold uppercase italic tracking-tighter">
+                            Lihat Full Inventory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] py-12 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex justify-center items-center space-x-2 mb-8">
+                <div class="w-8 h-8 bg-red-600 flex items-center justify-center rotate-45">
+                    <i class="fas fa-crosshairs -rotate-45 text-white"></i>
+                </div>
+                <span class="font-orbitron text-xl font-black italic uppercase">STRIKE<span class="text-[#ff003c]">FORCE</span></span>
+            </div>
+            <p class="text-gray-600 text-xs font-bold tracking-widest uppercase">
+                &copy; 2026 Strike Force Studio. Seluruh Hak Cipta Dilindungi.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black', 'shadow-2xl');
+                nav.classList.remove('bg-gradient-to-b');
+            } else {
+                nav.classList.remove('bg-black', 'shadow-2xl');
+                nav.classList.add('bg-gradient-to-b');
+            }
+        });
+    </script>
+</body>
+</html>
